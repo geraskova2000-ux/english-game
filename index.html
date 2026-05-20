@@ -260,6 +260,59 @@
   </style>
 </head>
 <body>
+
+<div id="nameScreen" style="
+position:fixed;
+inset:0;
+background:linear-gradient(135deg, #f6f2ff, #e8f7ff);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+gap:20px;
+font-family:Arial, sans-serif;
+color:#222;
+">
+
+<h1 style="font-size:56px;margin:0;color:#6c5ce7;text-align:center;">
+What is your name?
+</h1>
+
+<input
+id="studentName"
+placeholder="Write your name"
+style="
+font-size:30px;
+padding:16px 22px;
+border-radius:22px;
+border:5px solid white;
+width:320px;
+text-align:center;
+box-shadow:0 12px 28px rgba(0,0,0,.12);
+font-weight:900;
+"
+>
+
+<button
+onclick="enterGame()"
+style="
+border:none;
+border-radius:999px;
+padding:15px 30px;
+font-size:28px;
+font-weight:bold;
+cursor:pointer;
+background:#6c5ce7;
+color:white;
+box-shadow:0 10px 24px rgba(108, 92, 231, 0.35);
+"
+>
+Start
+</button>
+
+</div>
+
   <main class="game-screen">
     <section class="header">
       <h1>Some / Any Head Tilt Game</h1>
@@ -298,6 +351,36 @@
   </main>
 
   <script>
+
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbze5szpz0ury7t9AzXgypraI0bqWnb_beGCryE4gfIZTJ8y7giHTQP54U3Mqy6PtOh-Cg/exec";
+let studentName = "";
+
+function enterGame(){
+  const input = document.getElementById("studentName");
+  studentName = input.value.trim();
+
+  if(!studentName){
+    alert("Write your name!");
+    return;
+  }
+
+  document.getElementById("nameScreen").style.display = "none";
+
+  fetch(SCRIPT_URL,{
+    method:"POST",
+    mode:"no-cors",
+    headers:{
+      "Content-Type":"application/x-www-form-urlencoded"
+    },
+    body:new URLSearchParams({
+      name:studentName,
+      game:"Some Any Head Tilt Game",
+      page:window.location.href
+    })
+  });
+}
+
+
     // Edit the sentences here.
     // answer must be "some" or "any".
     // SETTINGS
